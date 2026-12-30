@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shift swap finder</title>
+  <meta name="description" content="Paste your team's rota, tap the shift you can't work, and see every swap that works, including three-way swaps.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap intro">
+      <div>
+        <h1>Can’t work a shift? See every swap that works.</h1>
+        <p>Paste your team’s rota and tap the shift you want to drop. You get the swaps that keep everyone rested, even the three-way ones that are hard to spot by eye.</p>
+        <p class="small">Your rota stays in this browser tab. Nothing is saved or uploaded.</p>
+      </div>
+      <form id="paste-form">
+        <label for="rota-text">Your team’s rota, copied from Excel or Google Sheets</label>
+        <textarea id="rota-text" rows="5" spellcheck="false" placeholder="Days across the top, names down the side"></textarea>
+        <div class="row">
+          <button type="submit" class="main">Read my rota</button>
+          <button type="button" id="example">Show the example</button>
+        </div>
+        <p id="paste-error" class="error" role="alert"></p>
+      </form>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="rota-title">
+      <h2 id="rota-title">The rota</h2>
+      <p id="example-note" class="small">This is an example team. Paste your own rota above to replace it.</p>
+      <p class="row"><label for="me">I am</label> <select id="me"></select></p>
+      <p>In your row, tap the <b>shift you can’t work</b>. Tap your free days to mark any you <b>want to keep free</b>.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Team rota"><table id="grid"></table></div>
+      <details id="settings">
+        <summary id="settings-title">Shift times and rest rules</summary>
+        <div id="codes"></div>
+        <div class="row rules">
+          <label>Rest between shifts, in hours <input id="min-rest" type="number" min="0" max="24" value="11"></label>
+          <label>Most working days in a row <input id="max-days" type="number" min="1" max="31" value="6"></label>
+          <label class="check"><input id="same-day" type="checkbox"> I could work a different shift that same day</label>
+        </div>
+      </details>
+    </section>
+    <section id="results" aria-live="polite" aria-labelledby="results-title"></section>
+  </main>
+
+  <footer class="wrap small">Always get your manager’s approval before you change a shift. This tool checks rest and working days, not contracts or local rules.</footer>
+
+  <script src="rota.js"></script>
+  <script src="swaps.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
